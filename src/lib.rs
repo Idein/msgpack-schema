@@ -739,7 +739,7 @@ impl<'a> Deserializer<'a> {
         Self { r }
     }
 
-    pub fn deserialize_token(&mut self) -> Result<Token, InvalidInputError> {
+    pub fn deserialize_token(&mut self) -> Result<Token<'_>, InvalidInputError> {
         let token = match rmp::decode::read_marker(&mut self.r).map_err(|_| InvalidInputError)? {
             rmp::Marker::Null => Token::Nil,
             rmp::Marker::True => Token::Bool(true),

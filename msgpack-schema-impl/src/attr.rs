@@ -32,7 +32,7 @@ pub struct Flatten<'a> {
     pub original: &'a Attribute,
 }
 
-pub fn get(attrs: &[Attribute]) -> Result<Attrs> {
+pub fn get(attrs: &[Attribute]) -> Result<Attrs<'_>> {
     let mut output = Attrs {
         tag: None,
         optional: None,
